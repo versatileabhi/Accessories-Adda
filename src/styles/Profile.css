@@ -1,0 +1,103 @@
+/* Profile Page Styles */
+
+.profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-nav {
+    position: sticky;
+    top: 100px;
+    z-index: 10;
+}
+
+.profile-nav button {
+    transition: all 0.2s ease;
+}
+
+.profile-nav button:hover {
+    transform: translateX(4px);
+}
+
+.profile-content {
+    min-height: 400px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logout-btn {
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #b91c1c !important;
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 20px 16px !important;
+    }
+
+    .profile-nav {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .profile-nav button {
+        padding: 10px 12px !important;
+        font-size: 12px !important;
+    }
+
+    .profile-content {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-nav button {
+        text-align: center;
+    }
+
+    .profile-content {
+        padding: 16px !important;
+        border-radius: 6px;
+    }
+}
+
+/* Address Cards Responsive */
+@media (max-width: 600px) {
+    .profile-content > div:last-child {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Wishlist Grid Responsive */
+@media (max-width: 768px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+    }
+}

@@ -1,0 +1,412 @@
+/* ==================== BRANDS PAGE ==================== */
+
+.brands-page {
+  background: white;
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.brands-hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.brands-hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.brands-hero-content p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==================== INFINITE MARQUEE SECTION ==================== */
+
+.brands-marquee-section {
+  background: linear-gradient(to bottom, #f9f9f9, white);
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.marquee-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  background: white;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Marquee Animation */
+.marquee {
+  display: flex;
+  gap: 16px;
+  padding: 24px 0;
+  animation: scroll 60s linear infinite;
+  width: fit-content;
+}
+
+.marquee-left {
+  animation-direction: normal;
+}
+
+.marquee-right {
+  animation-direction: reverse;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+.marquee-wrapper:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* Brand Card */
+.brand-card {
+  flex-shrink: 0;
+  min-width: 220px;
+  padding: 20px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.brand-card:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.brand-card-content {
+  text-align: center;
+  width: 100%;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* ==================== BRANDS INFO SECTION ==================== */
+
+.brands-info-section {
+  padding: 80px 20px;
+  background: white;
+}
+
+.brands-info-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brands-info-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.brands-info-section > p {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+
+/* Brands Grid */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* Brand Grid Card */
+.brand-grid-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: inherit;
+}
+
+.brand-grid-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+}
+
+.brand-grid-header {
+  flex-grow: 1;
+}
+
+.brand-grid-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.brand-grid-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.brand-explore-btn {
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.brand-explore-btn:hover {
+  background: var(--accent-dark, #1e7e34);
+  transform: translateX(2px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .brands-hero-content h1 {
+    font-size: 40px;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .brands-hero {
+    padding: 60px 16px;
+  }
+
+  .brands-hero-content h1 {
+    font-size: 32px;
+  }
+
+  .brands-hero-content p {
+    font-size: 16px;
+  }
+
+  /* Mobile: Single row marquee */
+  .marquee-container {
+    gap: 0;
+  }
+
+  .marquee-wrapper:last-child {
+    display: none;
+  }
+
+  .marquee-container > .marquee-wrapper:first-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-card {
+    min-width: 180px;
+  }
+
+  .brands-marquee-section {
+    padding: 40px 0;
+  }
+
+  .brands-info-section {
+    padding: 60px 16px;
+  }
+
+  .brands-info-section h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .brand-grid-card {
+    padding: 16px;
+  }
+
+  .brand-grid-header h3 {
+    font-size: 16px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .brand-explore-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brands-hero {
+    padding: 40px 16px;
+  }
+
+  .brands-hero-content h1 {
+    font-size: 24px;
+  }
+
+  .brands-hero-content p {
+    font-size: 14px;
+  }
+
+  .marquee {
+    gap: 8px;
+  }
+
+  .brand-card {
+    min-width: 150px;
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .brands-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brands-info-section h2 {
+    font-size: 22px;
+  }
+
+  .brands-info-section > p {
+    font-size: 14px;
+  }
+
+  .brand-grid-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 14px;
+  }
+
+  .marquee-wrapper {
+    padding: 16px 0;
+  }
+
+  .marquee {
+    padding: 12px 0;
+  }
+}
+
+/* ==================== ANIMATION OPTIMIZATION ==================== */
+
+/* Use will-change for better performance */
+.marquee {
+  will-change: transform;
+}
+
+/* Reduce animation duration on mobile for smoother performance */
+@media (max-width: 768px) {
+  @keyframes scroll-mobile {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee {
+    animation: scroll 50s linear infinite;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+
+  .marquee {
+    transform: translateX(0);
+  }
+
+  .brand-card:hover {
+    transform: none;
+  }
+
+  .brand-grid-card:hover {
+    transform: none;
+  }
+}
