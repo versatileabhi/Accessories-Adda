@@ -1551,16 +1551,12 @@ footer {
 }
 
 .footer-logo {
-  font-family: var(--font-head);
-  font-size: 24px;
-  font-weight: 600;
-  color: white;
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
   margin-bottom: 16px;
-  letter-spacing: 0.5px;
-}
-
-.footer-logo span {
-  color: var(--accent2);
+  filter: brightness(0) invert(1);
 }
 
 .footer-desc {

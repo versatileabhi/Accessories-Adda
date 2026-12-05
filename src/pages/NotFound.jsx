@@ -4,67 +4,29 @@ import { Link } from 'react-router-dom';
 const NotFound = () => {
     return (
         <div style={{
-            minHeight: '80vh',
+            minHeight: '70vh',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            padding: '40px 24px',
-            background: 'var(--bg2)',
-            fontFamily: 'var(--font-body)',
+            padding: '40px 20px',
         }}>
-            <div style={{ fontSize: '80px', marginBottom: '8px', lineHeight: 1 }}>404</div>
-            <h1 style={{
-                fontSize: '28px',
-                fontWeight: '700',
-                color: 'var(--dark)',
-                marginBottom: '12px',
-                marginTop: '8px',
-            }}>
-                Page Not Found
-            </h1>
-            <p style={{
-                fontSize: '15px',
-                color: 'var(--mid)',
-                maxWidth: '400px',
-                lineHeight: '1.6',
-                marginBottom: '36px',
-            }}>
-                The page you're looking for doesn't exist or may have been moved.
+            <div style={{ fontSize: '80px', marginBottom: '16px' }}>🔍</div>
+            <h1 style={{ fontSize: '48px', fontWeight: '700', color: 'var(--dark)', marginBottom: '8px' }}>404</h1>
+            <h2 style={{ fontSize: '22px', fontWeight: '500', color: 'var(--mid)', marginBottom: '24px' }}>Page Not Found</h2>
+            <p style={{ fontSize: '14px', color: 'var(--light)', maxWidth: '400px', marginBottom: '32px', lineHeight: '1.6' }}>
+                The page you're looking for doesn't exist or has been moved. Let's get you back on track.
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <Link
-                    to="/"
-                    style={{
-                        padding: '12px 28px',
-                        background: 'var(--dark)',
-                        color: '#fff',
-                        textDecoration: 'none',
-                        borderRadius: '4px',
-                        fontSize: '14px',
-                        fontWeight: '600',
-                        letterSpacing: '0.5px',
-                    }}
-                >
-                    Go Home
-                </Link>
-                <Link
-                    to="/shop"
-                    style={{
-                        padding: '12px 28px',
-                        background: 'transparent',
-                        color: 'var(--dark)',
-                        border: '1px solid var(--border)',
-                        textDecoration: 'none',
-                        borderRadius: '4px',
-                        fontSize: '14px',
-                        fontWeight: '600',
-                        letterSpacing: '0.5px',
-                    }}
-                >
-                    Browse Shop
-                </Link>
+                <Link to="/" className="btn-filled" style={{ textDecoration: 'none' }}>Go to Homepage</Link>
+                <Link to="/shop" style={{
+                    padding: '10px 24px',
+                    border: '1px solid var(--border)',
+                    textDecoration: 'none',
+                    color: 'var(--dark)',
+                    fontSize: '14px',
+                }}>Browse Products</Link>
             </div>
         </div>
     );

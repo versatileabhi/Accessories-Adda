@@ -141,7 +141,7 @@ const sendOtp = async (req, res) => {
             res.json({ message: 'OTP sent successfully' });
         } catch (err) {
             console.error('Email send failed:', err.message || err);
-            return res.status(500).json({ message: 'Failed to send email' });
+            return res.status(500).json({ message: err.message || 'Failed to send email' });
         }
     } catch (error) {
         console.error('Error in sendOtp:', error);

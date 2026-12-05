@@ -22,9 +22,10 @@ const ProfileOverview = ({ user }) => {
             const previewUrl = URL.createObjectURL(file);
             setPhotoUrl(previewUrl);
 
-            // Upload to Firebase Storage
+            // Upload to Firebase Storage (explicit contentType helps Storage rules accept the upload)
             const storageRef = ref(storage, `profile_pictures/${user.uid}/${Date.now()}_${file.name}`);
-            await uploadBytes(storageRef, file);
+            const contentType = file.type && file.type.startsWith('image/') ? file.type : 'image/jpeg';
+            await uploadBytes(storageRef, file, { contentType });
             const downloadUrl = await getDownloadURL(storageRef);
 
             // Update user profile in Firestore

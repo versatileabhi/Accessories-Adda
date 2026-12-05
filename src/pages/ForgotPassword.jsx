@@ -24,9 +24,9 @@ const ForgotPassword = () => {
         setLoading(true);
 
         try {
-
+            console.log('📧 Sending password reset email...');
             const result = await sendResetEmail(email);
-
+            console.log('✅ Success:', result);
             
             setSuccess(result.message);
             setSubmittedEmail(email);

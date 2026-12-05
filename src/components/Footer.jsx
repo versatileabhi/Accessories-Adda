@@ -5,7 +5,7 @@ const Footer = () => {
         <footer>
             <div className="footer-top">
                 <div>
-                    <div className="footer-logo">Accessories<span>Adda</span></div>
+                    <img src="/images/accessories-adda-logo.png" alt="Accessories Adda" className="footer-logo" />
                     <div className="footer-desc">Your one-stop destination for premium mobile accessories. Genuine products, unbeatable prices, delivered across India.</div>
                     <div className="footer-socials">
                         <div className="f-social">𝕏</div>

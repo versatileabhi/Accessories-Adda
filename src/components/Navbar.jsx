@@ -43,23 +43,21 @@ const Navbar = () => {
             <style>
                 {`
                     .navbar-logo-image {
-                        height: 48px;
+                        height: 38px;
                         width: auto;
                         object-fit: contain;
-                        mix-blend-mode: multiply;
                     }
                     @media (max-width: 768px) {
                         .navbar-logo-image {
-                            height: 36px;
+                            height: 30px;
                         }
                     }
                 `}
             </style>
 
             <nav className="navbar">
-                <Link to="/" className="nav-logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <img src="https://i.ibb.co/bj5RHzt9/aalogo.png" alt="Accessories Adda Logo" className="navbar-logo-image" />
-                    Accessories<span>Adda</span>
+                <Link to="/" className="nav-logo" style={{ display: 'flex', alignItems: 'center' }}>
+                    <img src="/images/accessories-adda-logo.png" alt="Accessories Adda" className="navbar-logo-image" />
                 </Link>
                 <ul className="nav-center">
                     <li><Link to="/">Home</Link></li>

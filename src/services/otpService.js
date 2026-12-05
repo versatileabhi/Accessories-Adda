@@ -3,7 +3,7 @@ import { db } from './firebase.js';
 
 const OTP_COLLECTION = 'otps';
 const OTP_EXPIRY_MINUTES = 10;
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API_BASE_URL = 'http://localhost:5000';
 
 /**
  * Generate a 6-digit OTP
@@ -25,11 +25,14 @@ export const sendOtpViaEmail = async (email, otp) => {
       body: JSON.stringify({ email, otp }),
     });
 
+    const data = await response.json().catch(() => ({}));
+
     if (!response.ok) {
-      throw new Error('Failed to send OTP via email');
+      const msg = data.message || data.error || 'Failed to send OTP via email';
+      throw new Error(msg);
     }
 
-    return await response.json();
+    return data;
   } catch (error) {
     console.error('Error sending OTP email:', error);
     throw error;

@@ -1,50 +1,41 @@
 import nodemailer from 'nodemailer';
 
-const createTransporter = async () => {
+/**
+ * OTP / auth emails must use a real SMTP account (e.g. Gmail with an App Password).
+ * A previous Ethereal fallback made sendMail "succeed" while no email reached the user's inbox.
+ */
+const createTransporter = () => {
     const host = process.env.SMTP_HOST;
     const port = process.env.SMTP_PORT;
     const user = process.env.SMTP_USER;
     const pass = process.env.SMTP_PASS;
 
-    if (host && port && user && pass) {
-        return nodemailer.createTransport({
-            host,
-            port: Number(port),
-            secure: Number(port) === 465, // true for 465, false for other ports
-            auth: { user, pass }
-        });
+    if (!host || !port || !user || !pass) {
+        throw new Error(
+            'SMTP is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in server/.env. ' +
+                'For Gmail, create an App Password (Google Account → Security → 2-Step Verification → App passwords) and use smtp.gmail.com port 587.'
+        );
     }
 
-    // If no SMTP config provided, return a dummy transporter that logs
-    const testAccount = await nodemailer.createTestAccount();
     return nodemailer.createTransport({
-        host: 'smtp.ethereal.email',
-        port: 587,
-        secure: false,
-        auth: {
-            user: testAccount.user,
-            pass: testAccount.pass
-        }
+        host,
+        port: Number(port),
+        secure: Number(port) === 465,
+        auth: { user, pass },
     });
 };
 
 export const sendEmail = async ({ to, subject, text, html }) => {
     try {
-        const transporter = await createTransporter();
+        const transporter = createTransporter();
+        const from = process.env.EMAIL_FROM || process.env.SMTP_USER;
         const info = await transporter.sendMail({
-            from: process.env.EMAIL_FROM || 'no-reply@example.com',
+            from,
             to,
             subject,
             text,
-            html
+            html,
         });
-
-        // If using Ethereal, provide preview URL in logs
-        if (nodemailer.getTestMessageUrl && info) {
-            const preview = nodemailer.getTestMessageUrl(info);
-            if (preview) console.log('Preview URL: %s', preview);
-        }
-
         return info;
     } catch (err) {
         console.error('sendEmail error:', err);

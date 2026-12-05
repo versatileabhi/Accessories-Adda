@@ -6,7 +6,6 @@ import { WishlistProvider } from './context/WishlistContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
-import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
@@ -25,38 +24,36 @@ import './index.css';
 
 const App = () => {
   return (
-    <ErrorBoundary>
-      <AuthProvider>
-        <WishlistProvider>
-          <CartProvider>
-            <Router>
-              <Navbar />
-              <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ flex: 1 }}>
-                  <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/shop" element={<Shop />} />
-                    <Route path="/brands" element={<Brands />} />
-                    <Route path="/product/:slug" element={<ProductDetail />} />
-                    <Route path="/blog" element={<Blog />} />
-                    <Route path="/blog/:slug" element={<BlogDetail />} />
-                    <Route path="/cart" element={<Cart />} />
-                    <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-                    <Route path="/payment-success" element={<ProtectedRoute><PaymentSuccess /></ProtectedRoute>} />
-                    <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/signup" element={<Signup />} />
-                    <Route path="/forgot-password" element={<ForgotPassword />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </div>
-                <Footer />
+    <AuthProvider>
+      <WishlistProvider>
+        <CartProvider>
+          <Router>
+            <Navbar />
+            <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ flex: 1 }}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/shop" element={<Shop />} />
+                  <Route path="/brands" element={<Brands />} />
+                  <Route path="/product/:slug" element={<ProductDetail />} />
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogDetail />} />
+                  <Route path="/cart" element={<Cart />} />
+                  <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+                  <Route path="/payment-success" element={<ProtectedRoute><PaymentSuccess /></ProtectedRoute>} />
+                  <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
               </div>
-            </Router>
-          </CartProvider>
-        </WishlistProvider>
-      </AuthProvider>
-    </ErrorBoundary>
+              <Footer />
+            </div>
+          </Router>
+        </CartProvider>
+      </WishlistProvider>
+    </AuthProvider>
   );
 }
 

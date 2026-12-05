@@ -8,14 +8,14 @@ import { auth } from './firebase.js';
  */
 export const sendResetEmail = async (email) => {
   try {
-    // Attempting to send password reset email
+    console.log('🔍 Attempting to send password reset email to:', email);
     
     // Use Firebase's built-in password reset email
     // Firebase will send the email to the provided email address
     // The user will click the link in the email to reset their password
     await sendPasswordResetEmail(auth, email);
     
-    // Password reset email sent successfully
+    console.log('✅ Password reset email sent successfully to:', email);
     return {
       success: true,
       message: 'Password reset email sent. Check your inbox and spam folder.',
@@ -52,7 +52,7 @@ export const resetPasswordWithCode = async (code, newPassword) => {
     // Confirm password reset
     await confirmPasswordReset(auth, code, newPassword);
     
-    // Password reset completed
+    console.log('Password reset successfully for:', email);
     return {
       success: true,
       message: 'Password reset successful. You can now login with your new password.',
